@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "storageaudit"
+version = "1.0.0"
+description = "An iSCSI target without CHAP hands its disks to anyone who asks. StorageAudit lists the targets of every portal, tries one login per target without authentication (and logs out at once — no SCSI command is ever sent), checks AFP login methods and finds the NAS consoles ransomware crews go for."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "iscsi", "san", "nas", "afp", "qnap", "synology", "storage"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/StorageAudit"
+Issues = "https://github.com/BegdeBekir/StorageAudit/issues"
+
+[project.scripts]
+storageaudit = "storageaudit.cli:main"
+
+[tool.setuptools]
+packages = ["storageaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
