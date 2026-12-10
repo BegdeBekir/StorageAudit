@@ -4,6 +4,10 @@
 
 **An iSCSI target without CHAP hands its disks to anyone who asks. StorageAudit lists the targets of every portal, tries one login per target without authentication (and logs out at once — no SCSI command is ever sent), checks AFP login methods and finds the NAS consoles ransomware crews go for.**
 
+![StorageAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Storage networks are meant to be separate; often they are not. StorageAudit checks what a normal host can reach:
 
 * **iSCSI** (3260) — a discovery session without authentication and `SendTargets=All`: the target names. Then, per
